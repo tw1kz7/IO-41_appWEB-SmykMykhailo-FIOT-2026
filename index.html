@@ -27,6 +27,7 @@
                 <li><a href="#technology">TECHNOLOGY</a></li>
                 <li><a href="#contact">CONTACT US</a></li>
                 <li><a href="logic.html" class="nav-highlight">BUSINESS LOGIC</a></li>
+                <li><button type="button" class="nav-auth-btn" id="openAuthModalBtn">SIGN IN</button></li>
             </ul>
         </nav>
     </div>
@@ -253,5 +254,31 @@
 </footer>
 
 <script src="js/main.js"></script>
+<div class="auth-modal-backdrop" id="authModal" hidden>
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="auth-modal__header">
+            <h3 id="authModalTitle">COMPLEX STUDIO // SIGN IN</h3>
+            <button type="button" class="auth-close-btn" id="closeAuthModalBtn" aria-label="Close modal">&times;</button>
+        </div>
+
+        <form id="authForm" novalidate>
+            <div class="form-group">
+                <label for="authEmail">Email або Логін *</label>
+                <input type="email" id="authEmail" name="authEmail" placeholder="smykmsha@gmail.com" required>
+                <small class="field-error" id="authEmailError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="authPassword">Пароль *</label>
+                <input type="password" id="authPassword" name="authPassword" placeholder="Мінімум 6 символів та 1 цифра" required>
+                <small class="field-error" id="authPasswordError"></small>
+            </div>
+
+            <div class="auth-feedback" id="authFeedback" hidden></div>
+
+            <button type="submit" class="btn btn-primary auth-submit-btn">УВІЙТИ В СИСТЕМУ</button>
+        </form>
+    </div>
+</div>
 </body>
 </html>

@@ -533,3 +533,113 @@ not all and (min-resolution: 1dppx) {
         padding: 2rem 0;
     }
 }
+
+/* =========================================================
+   МОДАЛЬНЕ ВІКНО АВТОРИЗАЦІЇ (ЛР №4 Завдання №10)
+   ========================================================= */
+.nav-auth-btn {
+    background: var(--accent);
+    color: #0d0f12;
+    border: 1px solid var(--accent);
+    padding: 0.45em 0.95em;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.nav-auth-btn:hover {
+    background: #ffffff;
+}
+
+.auth-modal-backdrop[hidden] {
+    display: none;
+}
+
+.auth-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(9, 11, 13, 0.82);
+    backdrop-filter: blur(6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+.auth-modal {
+    width: min(440px, 100%);
+    background: var(--bg-card);
+    border: 1px solid var(--accent);
+    padding: 1.75rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+.auth-modal__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.auth-modal__header h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+}
+
+.auth-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.auth-close-btn:hover {
+    color: #ffffff;
+}
+
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.field-error {
+    display: block;
+    color: #f87171;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    min-height: 1.1em;
+}
+
+.input-invalid {
+    border-color: #ef4444 !important;
+}
+
+.input-valid {
+    border-color: #22c55e !important;
+}
+
+.auth-feedback {
+    padding: 0.7rem 0.9rem;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    border: 1px solid #22c55e;
+    background: rgba(34, 197, 94, 0.14);
+    color: #bbf7d0;
+}
+
+.auth-submit-btn {
+    width: 100%;
+}
