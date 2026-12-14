@@ -1,0 +1,535 @@
+:root {
+    --bg-primary: #0d0f12;
+    --bg-secondary: #14181f;
+    --bg-card: #191e27;
+    --text-main: #edf1f7;
+    --text-muted: #9aa5b4;
+    --accent: #d8e1ee;
+    --border: #2b3340;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    line-height: 1.65;
+}
+
+/* Анімація появи контенту */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade {
+    animation: fadeInUp 0.7s ease-out both;
+}
+
+.container {
+    width: min(1160px, 92%);
+    margin: 0 auto;
+}
+
+/* Header & Navigation */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13, 15, 18, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 0;
+    gap: 1.25rem;
+}
+
+.brand-logo {
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    font-size: 1.1rem;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.header-inner > nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.35rem;
+}
+
+.nav-list a {
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-list a:hover,
+.nav-list a.nav-highlight {
+    color: #ffffff;
+}
+
+.nav-list a.nav-highlight {
+    border: 1px solid var(--border);
+    padding: 0.45em 0.85em;
+    background: var(--bg-card);
+}
+
+/* Burger Button (прихована на десктопі) */
+.burger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.burger-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.burger-btn.is-open .burger-line:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+}
+
+.burger-btn.is-open .burger-line:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-btn.is-open .burger-line:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+}
+
+/* Hero Section із відносними одиницями vh та vw */
+.hero-section {
+    min-height: 76vh;
+    display: flex;
+    align-items: center;
+    padding: 4.5rem 0;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(circle at top right, #1e2430 0%, #0d0f12 60%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.eyebrow {
+    letter-spacing: 0.35em;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+h1 {
+    font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+}
+
+.definition-box {
+    border-left: 3px solid var(--accent);
+    padding: 0.85rem 1rem;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 1.75rem;
+    outline: 1px dashed #6c7685;
+    outline-offset: 4px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.8em 1.4em;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #0d0f12;
+}
+
+.btn-primary:hover {
+    background: #ffffff;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-outline:hover {
+    background: var(--bg-card);
+}
+
+figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border);
+}
+
+figcaption {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+/* Sections & Cards */
+.section {
+    padding: 4.5rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-alt {
+    background-color: var(--bg-secondary);
+}
+
+h2 {
+    font-size: 1.85rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.75rem;
+    border-left: 4px solid var(--accent);
+    padding-left: 0.9rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: #ffffff;
+}
+
+h4 {
+    font-size: 1rem;
+    margin: 1.1rem 0 0.6rem;
+    color: var(--accent);
+}
+
+p {
+    margin-bottom: 0.9rem;
+    color: #d2dae6;
+}
+
+a {
+    color: var(--accent);
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.info-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.info-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.styled-list {
+    margin: 0.75rem 0 1.25rem 1.4rem;
+    color: #d2dae6;
+}
+
+.styled-list li {
+    margin-bottom: 0.5rem;
+}
+
+.styled-list ul {
+    margin: 0.4rem 0 0.4rem 1.4rem;
+    color: var(--text-muted);
+}
+
+.download-btn {
+    margin-top: 0.75rem;
+}
+
+#technology {
+    background: linear-gradient(180deg, #0d0f12 0%, #151a22 100%);
+}
+
+h2 + .lead-text {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Table */
+.table-wrapper {
+    margin-top: 3rem;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+}
+
+.data-table caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    color: var(--text-muted);
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid var(--border);
+    padding: 0.9rem 1rem;
+    text-align: left;
+}
+
+.data-table th {
+    background: #212733;
+    color: #ffffff;
+}
+
+.data-table tr:nth-child(even) td {
+    background: #151921;
+}
+
+.data-table tbody tr:hover td {
+    background-color: #232b38;
+}
+
+/* Contact & Form */
+#contact {
+    border-top: 1px solid var(--border);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 2.5rem;
+}
+
+.contact-form {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    color: var(--accent);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.checkbox-group label {
+    margin-bottom: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.site-footer {
+    padding: 1.75rem 0;
+    background: #090b0d;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* =========================================================
+   АДАПТИВНА ВЕРСТКА (Брейкпоінти + логічні оператори)
+   ========================================================= */
+
+/* 1. Десктопна версія (від 1025px) */
+@media only screen and (min-width: 1025px) {
+    .hero-grid {
+        grid-template-columns: 1.15fr 0.95fr;
+        gap: 3rem;
+    }
+}
+
+/* 2. Планшетна версія (від 768px до 1024px) */
+@media only screen and (min-width: 768px) and (max-width: 1024px) {
+    .hero-section {
+        min-height: auto;
+        padding: 3.5rem 0;
+    }
+
+    .hero-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .nav-list {
+        gap: 0.9rem;
+    }
+
+    .nav-list a {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+    }
+}
+
+/* 3. Мобільна версія + бургер-меню (до 767px) */
+@media only screen and (max-width: 767px) {
+    .burger-btn {
+        display: flex;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(13, 15, 18, 0.98);
+        border-bottom: 1px solid var(--border);
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.35s ease, opacity 0.3s ease;
+    }
+
+    .main-nav.is-open {
+        max-height: 75vh;
+        opacity: 1;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem 4%;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .nav-list li,
+    .nav-list a {
+        display: block;
+        width: 100%;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 2.75rem 0;
+    }
+
+    .hero-grid,
+    .two-col,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* 4. Альбомна орієнтація на мобільних пристроях та логічний оператор not */
+@media only screen and (max-height: 500px) and (orientation: landscape),
+not all and (min-resolution: 1dppx) {
+    .hero-section {
+        min-height: auto;
+        padding: 2rem 0;
+    }
+}
