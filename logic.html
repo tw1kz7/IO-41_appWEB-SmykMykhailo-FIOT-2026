@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complex Studio — Предметна галузь та бізнес-логіка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="index.html" class="brand-logo">COMPLEX STUDIO</a>
+        <nav aria-label="Secondary Navigation">
+            <ul class="nav-list">
+                <li><a href="index.html">← НА ГОЛОВНУ СТОРІНКУ</a></li>
+                <li><a href="#domain">ПРЕДМЕТНЕ СЕРЕДОВИЩЕ</a></li>
+                <li><a href="#business-logic">БІЗНЕС-ЛОГІКА</a></li>
+                <li><a href="#requirements">ВИМОГИ</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="section" id="domain">
+        <div class="container">
+            <p class="eyebrow">ДОКУМЕНТАЦІЯ ПРОЄКТУ // ЛР №1</p>
+            <h1>Опис предметного середовища та бізнес-логіки</h1>
+
+            <h2>1. Опис предметного середовища WEB-застосунку</h2>
+            <p>
+                <strong>Предметна галузь:</strong> науково-інженерні обчислення, інтелектуальні системи комп'ютерної алгебри (CAS) та візуалізація складних математичних структур.
+            </p>
+            <p>
+                <strong>WEB-застосунок «Complex Studio — Quantum Form»</strong> є офіційною вебплатформою технологічної студії <em>Complex Studio</em>, що презентує та розповсюджує інтелектуальний обчислювальний рушій нового покоління <strong>Quantum Form</strong>. На відміну від класичних калькуляторів, які виконують послідовні арифметичні операції, Quantum Form поєднує символьну математику, штучний інтелект та квантово-орієнтовані тензорні моделі для аналізу, спрощення та 3D-візуалізації багатовимірних рівнянь.
+            </p>
+            <h3>Основний функціонал системи:</h3>
+            <ul class="styled-list">
+                <li>Презентація місії студії Complex Studio та архітектурних принципів квантово-орієнтованих обчислень.</li>
+                <li>Ознайомлення користувачів із можливостями продукту Quantum Form та порівняння його ефективності з класичними обчислювальними засобами.</li>
+                <li>Оформлення запиту на завантаження актуальної версії програмного забезпечення або наукову співпрацю через інтерактивну вебформу.</li>
+                <li>Надання документації щодо предметної області та сценаріїв роботи застосунку.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="business-logic">
+        <div class="container">
+            <h2>2. Опис бізнес-логіки (Сценарій роботи користувача)</h2>
+            <p>
+                Бізнес-логіка вебзастосунку описує послідовність взаємодії користувача (дослідника, інженера, студента або корпоративного партнера) із платформою Complex Studio:
+            </p>
+            <ol class="styled-list">
+                <li><strong>Вхід на платформу:</strong> Користувач відкриває головну сторінку <code>index.html</code>, ознайомлюється з концепцією Complex Studio та визначенням складності систем.</li>
+                <li><strong>Вивчення продукту:</strong> Через навігаційне меню користувач переходить до розділів <em>About Us</em>, <em>Project (Quantum Form)</em> та <em>Quantum Technology</em>, де вивчає етапи обробки рівнянь і порівняльну таблицю характеристик.</li>
+                <li><strong>Перегляд технічної специфікації:</strong> За потреби користувач переходить на сторінку <code>logic.html</code> для ознайомлення з предметною областю та вимогами до системи.</li>
+                <li><strong>Ініціація отримання ПЗ / зворотного зв'язку:</strong> Користувач натискає кнопку <em>«Download the latest version of Quantum Form»</em>, яка спрямовує його до форми запиту в блоці <em>Contact Us</em>.</li>
+                <li><strong>Валідація та відправка заявки:</strong> Користувач заповнює обов'язкові поля (ім'я, електронна пошта, галузь досліджень, опис задачі, згода на отримання оновлень). Браузер виконує первинну HTML5-валідацію даних перед відправкою.</li>
+                <li><strong>Обробка запиту командою:</strong> Після надсилання форми запит реєструється для надання дистрибутива Quantum Form або зворотного зв'язку розробником (Смик Михайло).</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" id="requirements">
+        <div class="container">
+            <h2>3. Функціональні та нефункціональні вимоги</h2>
+            <div class="two-col">
+                <div>
+                    <h3>3.1. Функціональні вимоги</h3>
+                    <ul class="styled-list">
+                        <li><strong>FR-1 (Навігація):</strong> Забезпечення швидкого переходу між секціями головної сторінки (якірні посилання) та сторінкою документації <code>logic.html</code>.</li>
+                        <li><strong>FR-2 (Інформаційне наповнення):</strong> Відображення структурованого контенту за допомогою заголовків <code>h1–h4</code>, списків <code>ul/ol</code> та порівняльної таблиці <code>table</code>.</li>
+                        <li><strong>FR-3 (Графічне представлення):</strong> Відображення візуалізацій обчислювального ядра з альтернативним текстом <code>alt</code> та підписами <code>figcaption</code>.</li>
+                        <li><strong>FR-4 (Форма зворотного зв'язку):</strong> Збір контактних даних користувача з перевіркою обов'язкових полів (<code>required</code>) та формату електронної пошти (<code>type="email"</code>).</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>3.2. Нефункціональні вимоги</h3>
+                    <ul class="styled-list">
+                        <li><strong>NFR-1 (Адаптивність):</strong> Коректне відображення інтерфейсу на десктопних, планшетних та мобільних екранах (використання CSS Grid/Flexbox та медіа-запитів).</li>
+                        <li><strong>NFR-2 (Валідність коду):</strong> Відповідність розмітки стандарту HTML5 та семантичним правилам W3C.</li>
+                        <li><strong>NFR-3 (Доступність):</strong> Контрастна темна колірна схема, наявність атрибутів <code>aria-label</code>, <code>label for</code> та <code>alt</code> для скрінрідерів.</li>
+                        <li><strong>NFR-4 (Надійність хостингу):</strong> Безперебійна доступність статичного сайту через сервіс GitHub Pages.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>&copy; 2026 Complex Studio — Quantum Form Specification.</p>
+        <p><a href="index.html">← Повернутися на головну сторінку</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
