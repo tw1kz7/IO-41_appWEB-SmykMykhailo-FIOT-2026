@@ -178,6 +178,39 @@
                     </tbody>
                 </table>
             </div>
+            <!-- Колекція елементів для делегування подій (ЛР №6 Пункт 3) -->
+            <div class="modules-section">
+                <h3>Quantum Form Core Modules (Click a module to inspect)</h3>
+                <div class="modules-grid" id="modulesCollection">
+                    <article class="module-card" data-module-id="tensor-solver">
+                        <span class="module-badge">MODULE 01</span>
+                        <h4>Tensor Network Solver</h4>
+                        <p>Багатовимірна редукція тензорних станів для систем диференціальних рівнянь.</p>
+                        <span class="module-link">Детальніше &rarr;</span>
+                    </article>
+
+                    <article class="module-card" data-module-id="symbolic-ai">
+                        <span class="module-badge">MODULE 02</span>
+                        <h4>Symbolic AI Engine</h4>
+                        <p>Семантичне розпізнавання та спрощення складних аналітичних виразів.</p>
+                        <span class="module-link">Детальніше &rarr;</span>
+                    </article>
+
+                    <article class="module-card" data-module-id="topology-3d">
+                        <span class="module-badge">MODULE 03</span>
+                        <h4>3D Topology Renderer</h4>
+                        <p>Інтерактивна візуалізація просторових графів та фазових траєкторій у реальному часі.</p>
+                        <span class="module-link">Детальніше &rarr;</span>
+                    </article>
+
+                    <article class="module-card" data-module-id="quantum-bridge">
+                        <span class="module-badge">MODULE 04</span>
+                        <h4>Hybrid Q-Bridge API</h4>
+                        <p>Інтеграція обчислень із зовнішніми науковими середовищами Python та C++.</p>
+                        <span class="module-link">Детальніше &rarr;</span>
+                    </article>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -278,6 +311,20 @@
 
             <button type="submit" class="btn btn-primary auth-submit-btn">УВІЙТИ В СИСТЕМУ</button>
         </form>
+    </div>
+</div>
+
+<!-- MODAL ITEM DESCRIPTION WINDOW (ЛР №6 Делегування подій) -->
+<div class="auth-modal-backdrop" id="moduleModal" hidden>
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="moduleModalTitle">
+        <div class="auth-modal__header">
+            <h3 id="moduleModalTitle">Назва модуля</h3>
+            <button type="button" class="auth-close-btn" id="closeModuleModalBtn" aria-label="Close modal">&times;</button>
+        </div>
+        <p class="eyebrow" id="moduleModalCode" style="margin-bottom: 0.75rem;">MODULE</p>
+        <p id="moduleModalDesc"></p>
+        <ul class="styled-list" id="moduleModalSpecs"></ul>
+        <button type="button" class="btn btn-primary auth-submit-btn" id="confirmModuleModalBtn">ЗАКРИТИ ОПИС</button>
     </div>
 </div>
 </body>
